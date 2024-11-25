@@ -15,8 +15,8 @@ import tk.mybatis.spring.annotation.MapperScan;
 //Application入口类中会有main方法
 public class SpringbootApplication {
     //private为了防止其他类使用此类的日志对象
-    //static为了让每个类中的日志对象只生成1份
-    //final是为了避免日志对象被修改
+    //static为了让每个类中的日志对象只生成一份
+    //final为了避免日志对象被修改
     //LoggerFactory.getLogger在IDE控制台打印日志
     private static final Logger log = LoggerFactory.getLogger(SpringbootApplication.class);
 
