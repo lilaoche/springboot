@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
-
 //跨域
 @CrossOrigin
 //接口的入口
@@ -86,14 +85,14 @@ public class AdminController {
         log.info("拦截器已放行，正式调用接口内部，查询管理员信息");
         //PageInfo是分页属性
         PageInfo<Admin> info = adminService.findBySearch(params);
-        //手机号脱敏
+        //手机号的脱敏
         List<Admin> list = info.getList();
-        for (Admin admin : list) {
-            String phone=admin.getPhone();
-            if(phone!=null && phone!=""){
-                String str = phone.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-                admin.setPhone(str);}
-        }
+//        for (Admin admin : list) {
+//            String phone=admin.getPhone();
+//            if(phone!=null && phone!=""){
+//                String str = phone.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+//                admin.setPhone(str);}
+//        }
         info.setList(list);
         //返回数据给前端
         return Result.success(info);
