@@ -21,7 +21,7 @@ class SpringbootApplicationTests {
     @Autowired
     private AuditController auditController;
 
-//    @Test
+    @Test
     void contextLoads() {
 //        Result result1 = adminController.logout();
         Result result = auditController.save(new Audit());

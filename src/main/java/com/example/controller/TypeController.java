@@ -56,8 +56,7 @@ public class TypeController {
     }
 
     @DeleteMapping("/{id}")
-    //@PathVariable 映射 URL 绑定的占位符
-    //通过 @PathVariable 可以将 URL 中占位符参数绑定到控制器处理方法的入参中:URL 中的 {xxx} 占位符可以通过
+    //@PathVariable将URL中占位符参数，绑定到控制器处理方法的入参中:URL 中的 {xxx} 占位符可以通过
     public Result delete(@PathVariable Integer id) {
         typeService.delete(id);
         return Result.success();
@@ -70,6 +69,7 @@ public class TypeController {
         for (Type type : list) {
             typeService.delete(type.getId());
         }
+        //返回结果
         return Result.success();
     }
 
