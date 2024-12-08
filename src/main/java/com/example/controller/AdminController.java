@@ -105,7 +105,7 @@ public class AdminController {
     }
 
     @DeleteMapping("/{id}")
-    //@PathVariable映射URL绑定的占位符
+    //@PathVariable映射URL绑定的占位符!
     //通过@PathVariable可以将URL中占位符参数，绑定到控制器处理方法的入参中:URL中的{xxx}占位符可以通过
     //@PathVariable(“xxx”) 绑定到操作方法的入参中
     public Result delete(@PathVariable Integer id) {
