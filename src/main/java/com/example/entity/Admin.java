@@ -21,8 +21,10 @@ public class Admin {
     private Integer age;
     @Column(name = "phone")
     private String phone;
-    @Column(name = "role")
-    private String role;
+    @Column(name = "roleName")
+    private String roleName;
+    @Column(name = "role_id")
+    private Integer roleId;
     //@transient 添加属性，又不希望存到数据库中去
     @Transient
     private String token;
@@ -86,19 +88,27 @@ public class Admin {
         this.token = token;
     }
 
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
     public String getVerCode() {
         return verCode;
     }
 
     public void setVerCode(String verCode) {
         this.verCode = verCode;
+    }
+
+    public Integer getRoleId() {
+        return roleId;
+    }
+
+    public void setRoleId(Integer roleId) {
+        this.roleId = roleId;
+    }
+
+    public String getRoleName() {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
     }
 }

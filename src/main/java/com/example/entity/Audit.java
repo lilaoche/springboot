@@ -1,6 +1,7 @@
 package com.example.entity;
 
 import javax.persistence.*;
+import java.util.Date;
 
 //关联的表名
 @Table(name = "audit")
@@ -24,6 +25,27 @@ public class Audit {
     private String reason;
     @Transient
     private String userName;
+
+    private String approver;
+
+    @Column(name = "approvetime")
+    private Date approvetime;
+
+    public Date getApprovetime() {
+        return approvetime;
+    }
+
+    public void setApprovetime(Date approvetime) {
+        this.approvetime = approvetime;
+    }
+
+    public String getApprover() {
+        return approver;
+    }
+
+    public void setApprover(String approver) {
+        this.approver = approver;
+    }
 
     public Integer getId() {
         return id;

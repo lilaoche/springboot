@@ -4,21 +4,18 @@ public class Params {
 
     private String name;
     private String role;
+    private Integer roleId;
     private String username;
     private String phone;
     private String price;
     private String author;
     private Integer userId;
+    private Integer approver;
     private Integer pageNum;
     private Integer pageSize;
-
-    public String getPrice() {
-        return price;
-    }
-
-    public void setPrice(String price) {
-        this.price = price;
-    }
+    private String orderKey;
+    private String orderType;
+    private String roleName;
 
     public String getName() {
         return name;
@@ -28,12 +25,36 @@ public class Params {
         this.name = name;
     }
 
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     public String getPhone() {
         return phone;
     }
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getPrice() {
+        return price;
+    }
+
+    public void setPrice(String price) {
+        this.price = price;
     }
 
     public String getAuthor() {
@@ -52,6 +73,14 @@ public class Params {
         this.userId = userId;
     }
 
+    public Integer getApprover() {
+        return approver;
+    }
+
+    public void setApprover(Integer approver) {
+        this.approver = approver;
+    }
+
     public Integer getPageNum() {
         return pageNum;
     }
@@ -68,20 +97,35 @@ public class Params {
         this.pageSize = pageSize;
     }
 
-    public String getUsername() {
-        return username;
+    public String getOrderKey() {
+        return orderKey;
     }
 
-    public String getRole() {
-        return role;
+    public void setOrderKey(String orderKey) {
+        this.orderKey = orderKey;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    public String getOrderType() {
+        return orderType;
     }
 
-    public void setUsername(String username) {
+    public void setOrderType(String orderType) {
+        this.orderType = orderType;
+    }
 
-        this.username = username;
+    public String getRoleName() {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
+    }
+
+    public Integer getRoleId() {
+        return roleId;
+    }
+
+    public void setRoleId(Integer roleId) {
+        this.roleId = roleId;
     }
 }

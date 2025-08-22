@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.dao.AuditDao">
+    <insert id="insertApprovalStep" parameterType="com.example.entity.ApprovalStep"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO approval_step (
+        id,
+        audit_id,
+        step_order,
+        role,
+        user_name,
+        status,
+        reason,
+        comment,
+        create_time,
+        update_time,
+        approvetime
+        ) VALUES (
+        #{id}, <!-- 主键ID -->
+        #{auditId}, <!-- 关联的审批流程ID -->
+        #{stepOrder}, <!-- 步骤顺序号 -->
+        #{role}, <!-- 角色类型 -->
+        #{userName}, <!-- 相关人员姓名 -->
+        #{status}, <!-- 步骤状态 -->
+        #{reason}, <!-- 提交原因 -->
+        #{comment}, <!-- 审批意见 -->
+        #{createTime}, <!-- 创建时间 -->
+        #{updateTime}, <!-- 更新时间 -->
+        #{approvetime} <!-- 审批时间 -->
+        )
+    </insert>
 
     <select id="findBySearch" resultType="com.example.entity.Audit">
         select audit.*, admin.name as userName from audit
@@ -15,7 +43,51 @@
             <if test="params != null and params.userId != null">
                 and audit.userId = #{ params.userId }
             </if>
+            <if test="params != null and params.approver != null and params.approver != ''">
+                and audit.approver = #{ params.approver }
+            </if>
         </where>
+    </select>
+    <select id="findApprovalStep" resultType="com.example.entity.ApprovalStep">
+        SELECT
+        asp.id, <!-- 主键ID -->
+        asp.audit_id AS auditId, <!-- 关联的审批流程ID -->
+        asp.step_order AS stepOrder, <!-- 步骤顺序号 -->
+        asp.role, <!-- 角色类型 -->
+        asp.user_name AS userName, <!-- 相关人员姓名 -->
+        asp.status, <!-- 步骤状态 -->
+        asp.reason, <!-- 提交原因 -->
+        asp.comment, <!-- 审批意见 -->
+        asp.create_time AS createTime, <!-- 创建时间 -->
+        asp.update_time AS updateTime,<!-- 更新时间 -->
+        asp.approvetime,<!-- 审批时间 -->
+        sex,
+        age,
+        phone
+        FROM
+        approval_step asp
+        left join admin a on asp.user_name = a.name
+        <where>
+            <!-- 按审批流程ID查询 -->
+            <if test="auditId != null">
+                AND audit_id = #{auditId}
+            </if>
+            <!-- 按角色类型查询 -->
+            <if test="role != null and role != ''">
+                AND role = #{role}
+            </if>
+            <!-- 按步骤状态查询 -->
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            <!-- 按相关人员姓名模糊查询 -->
+            <if test="userName != null and userName != ''">
+                AND user_name LIKE CONCAT('%', #{userName}, '%')
+            </if>
+        </where>
+    </select>
+    <select id="findById" resultType="com.example.entity.Audit">
+        select * from audit where id =#{id}
     </select>
 
 </mapper>

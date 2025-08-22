@@ -41,7 +41,7 @@ public class AuditService {
         if (ObjectUtil.isNull(user)) {
             throw new CustomException("从token中未解析到用户信息，请重新登录");
         }
-        if ("ROLE_STUDENT".equals(user.getRole())) {
+        if ("ROLE_STUDENT".equals(user.getName()) ||"ROLE_TEACHER".equals(user.getName())) {
             params.setUserId(user.getId());
         }
         // 开启分页查询，下一次查询就会分页

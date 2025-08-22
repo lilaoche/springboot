@@ -22,7 +22,7 @@ public class SpringbootApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(SpringbootApplication.class, args);
-
+        log.info("项目启动成功");
 
     }
 

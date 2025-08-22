@@ -14,7 +14,9 @@ import com.github.pagehelper.PageInfo;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class AdminService {
@@ -38,7 +40,16 @@ public class AdminService {
         PageHelper.startPage(params.getPageNum(), params.getPageSize());
         // 接下来的查询会自动按照当前开启的分页设置来查询
         //返回的数据不止一条，所以用List
-        List<Admin> list = adminDao.findBySearch(params);
+        Map<String, String> sortMap = new HashMap<>();
+        if(params.getOrderKey()!=null && params.getOrderType()!=null){
+            String[] keys = params.getOrderKey().split(",");
+            String[] types = params.getOrderType().split(",");
+            for (int i = 0; i < keys.length; i++) {
+                sortMap.put(keys[i], types[i]);
+            }
+        }
+
+        List<Admin> list = adminDao.findBySearch(params,sortMap);
         return PageInfo.of(list);
     }
 
@@ -57,7 +68,13 @@ public class AdminService {
         }
         // 初始化一个密码
         if (admin.getPassword() == null) {
-            admin.setPassword("123456");
+//            admin.setPassword("123456");
+            // 校验手机号是否存在且长度足够
+            if (admin.getPhone() == null || admin.getPhone().length() < 6) {
+                throw new CustomException("手机号格式不正确，无法生成初始密码");
+            }
+            // 截取手机号后6位作为初始密码
+            admin.setPassword(admin.getPhone().substring(admin.getPhone().length() - 6));
         }
         adminDao.insertSelective(admin);
     }
@@ -108,5 +125,11 @@ public class AdminService {
         if (ObjectUtil.isNotNull(currentUserId)) {
             LoginInfoConfig.CURRENT_USER_MAP.remove(currentUserId);
         }
+    }
+
+    public int selectRoleCount(Integer id) {
+        Admin admin = new Admin();
+        admin.setRoleId(id);
+        return adminDao.selectCount(admin);
     }
 }

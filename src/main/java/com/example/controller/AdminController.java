@@ -7,7 +7,9 @@ import com.example.common.CaptureConfig;
 import com.example.common.Result;
 import com.example.entity.Admin;
 import com.example.entity.Params;
+import com.example.entity.Role;
 import com.example.service.AdminService;
+import com.example.service.RoleService;
 import com.github.pagehelper.PageInfo;
 import com.wf.captcha.utils.CaptchaUtil;
 import org.slf4j.Logger;
@@ -29,6 +31,8 @@ public class AdminController {
 
     @Resource
     private AdminService adminService;
+    @Resource
+    private RoleService roleService;
 
     //不加get或post前端不展示数据
     @PostMapping("/login")
@@ -61,6 +65,10 @@ public class AdminController {
             throw new RuntimeException("用户数据不能为空");
         }
         Admin admin = adminSaveOrUpdateDTO.getAdmin();
+        if(admin.getRoleId()!=null){
+            Role role = roleService.findRoleById(admin.getRoleId());
+            admin.setRoleName(role.getName());
+        }
         //如果id为空就新增
         if (admin.getId() == null) {
             adminService.add(adminSaveOrUpdateDTO);
