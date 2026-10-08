@@ -31,6 +31,17 @@ public class Admin {
     @Transient
     private String verCode;
 
+    private String avatar; // 添加头像字段
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
+
+
     //getter和setter构造函数
     public Integer getId() {
         return id;

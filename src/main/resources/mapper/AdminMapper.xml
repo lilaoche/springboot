@@ -27,5 +27,7 @@
             </foreach>
         </if>
     </select>
-
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM admin
+    </select>
 </mapper>

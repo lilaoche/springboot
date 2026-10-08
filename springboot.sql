@@ -1,7 +1,7 @@
 /*
  Navicat Premium Dump SQL
 
- Source Server         : 本地环境
+ Source Server         : 本地测试环境
  Source Server Type    : MySQL
  Source Server Version : 80028 (8.0.28)
  Source Host           : localhost:3306
@@ -11,7 +11,7 @@
  Target Server Version : 80028 (8.0.28)
  File Encoding         : 65001
 
- Date: 19/08/2025 21:07:21
+ Date: 14/11/2025 17:27:23
 */
 
 SET NAMES utf8mb4;
@@ -30,20 +30,20 @@ CREATE TABLE `admin`  (
   `phone` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '电话',
   `roleName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '角色',
   `role_id` int NULL DEFAULT NULL,
+  `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '管理员头像地址',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `role_id`(`role_id` ASC) USING BTREE,
   CONSTRAINT `admin_ibfk_1` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 49 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 53 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of admin
 -- ----------------------------
-INSERT INTO `admin` VALUES (3, 'admin', '123456', '男', 25, '18888222999', '超级管理员', 16);
-INSERT INTO `admin` VALUES (4, '张老师', '123456', '男', 25, '18844489999', '老师', 14);
-INSERT INTO `admin` VALUES (6, '赵老师', '123456', '男', 25, '18888889999', '老师', 14);
-INSERT INTO `admin` VALUES (7, '张三', '123456', '男', 25, '18888889999', '学生', 13);
-INSERT INTO `admin` VALUES (8, '李四', '123456', '男', 25, '18888889999', '学生', 13);
-INSERT INTO `admin` VALUES (48, '11', '565471', '男', 11, '13421565471', NULL, NULL);
+INSERT INTO `admin` VALUES (3, 'admin', '123456', '男', 25, '18888222999', '超级管理员', 16, '1763107088914');
+INSERT INTO `admin` VALUES (4, '张老师', '123456', '男', 25, '18844489999', '老师', 14, '1763112378490');
+INSERT INTO `admin` VALUES (6, '赵老师', '123456', '女', 25, '18888889999', '老师', 14, '1763110413111');
+INSERT INTO `admin` VALUES (7, '张三', '123456', '男', 25, '18888889999', '学生', 13, NULL);
+INSERT INTO `admin` VALUES (52, '戴春丽', '671890', '男', 13, '13425671890', '学生', 13, '1763107160232');
 
 -- ----------------------------
 -- Table structure for approval_step
@@ -162,11 +162,11 @@ CREATE TABLE `book`  (
 -- ----------------------------
 -- Records of book
 -- ----------------------------
-INSERT INTO `book` VALUES (1, 'Java基础', '39', '张三', '清华大学出版社', '1692190357585', 3, '<h2><b id=\"07t3a\">欢迎来到武哥的B站</b>：<a target=\"_blank\" href=\"https://space.bilibili.com/432113931\">武哥聊编程</a></h2><p><b>Java是什么？</b></p><p>Java是一杯咖啡，一包抽纸，一个bug调一天……</p><pre><code class=\"Java\">@SpringBootApplication\n@MapperScan(\"com.example.dao\")\npublic class SpringbootApplication {\n\n    private static final Logger log = LoggerFactory.getLogger(SpringbootApplication.class);\n\n    public static void main(String[] args) {\n        SpringApplication.run(SpringbootApplication.class, args);\n\n        log.info(\"|******************************************|\");\n        log.info(\"|*         原创UP主 * 武哥聊编程             *|\");\n        log.info(\"|*         软件定制 * 原创手撸               *|\");\n        log.info(\"|*         质量保证 * 值得信赖               *|\");\n        log.info(\"|*         联系微信 * nsw694076359          *|\");\n        log.info(\"|******************************************|\");\n    }\n\n}</code></pre><p><img src=\"http://localhost:8080/api/files/1695306887263\" alt=\"武哥已经给你狗头警告了，还不快去三连走一波！！\" data-href=\"http%3A%2F%2Flocalhost%3A8080%2Fapi%2Ffiles%2F1695306887263\" style=\"max-width:100%;\" contenteditable=\"false\" width=\"100%\"/></p><p>下载地址：请点我☞<a target=\"_blank\" href=\"https://www.baidu.com\">https://www.baidu.com</a></p><p><br/></p><p><br/></p><p><br/></p>');
+INSERT INTO `book` VALUES (1, 'Java基础', '39', '张三', '清华大学出版社', '1763091185185', 3, '<h2><b id=\"07t3a\">欢迎来到武哥的B站</b>：<a target=\"_blank\" href=\"https://space.bilibili.com/432113931\">武哥聊编程</a></h2><p><b>Java是什么？</b></p><p>Java是一杯咖啡，一包抽纸，一个bug调一天……</p><pre><code class=\"Java\">@SpringBootApplication\n@MapperScan(\"com.example.dao\")\npublic class SpringbootApplication {\n\n    private static final Logger log = LoggerFactory.getLogger(SpringbootApplication.class);\n\n    public static void main(String[] args) {\n        SpringApplication.run(SpringbootApplication.class, args);\n\n        log.info(\"|******************************************|\");\n        log.info(\"|*         原创UP主 * 武哥聊编程             *|\");\n        log.info(\"|*         软件定制 * 原创手撸               *|\");\n        log.info(\"|*         质量保证 * 值得信赖               *|\");\n        log.info(\"|*         联系微信 * nsw694076359          *|\");\n        log.info(\"|******************************************|\");\n    }\n\n}</code></pre><p><img src=\"http://localhost:8080/api/files/1695306887263\" alt=\"武哥已经给你狗头警告了，还不快去三连走一波！！\" data-href=\"http%3A%2F%2Flocalhost%3A8080%2Fapi%2Ffiles%2F1695306887263\" style=\"max-width:100%;\" contenteditable=\"false\" width=\"100%\"/></p><p>下载地址：请点我☞<a target=\"_blank\" href=\"https://www.baidu.com\">https://www.baidu.com</a></p><p><br/></p><p><br/></p><p><br/></p>');
 INSERT INTO `book` VALUES (3, 'Java进阶', '49', '李四', '清华大学出版社', '1692190409214', 41, '<p>滴滴滴</p>');
 INSERT INTO `book` VALUES (4, 'python基础', '40', '张三', '人民邮电出版社', '1692190416820', 4, NULL);
-INSERT INTO `book` VALUES (5, 'python进阶', '59', '李四', '人民邮电出版社', '1692190443726', 1, NULL);
-INSERT INTO `book` VALUES (6, '计算机基础', '29', '王五', '电子工业出版社', '1692191048813', 3, NULL);
+INSERT INTO `book` VALUES (5, 'python进阶', '59', '李四', '人民邮电出版社', '1763091238734', 1, '');
+INSERT INTO `book` VALUES (6, '计算机基础', '29', '王五', '电子工业出版社', '1692191048813', 3, '');
 INSERT INTO `book` VALUES (9, 'python进阶2', '59', '李四', '人民邮电出版社', '1692190443726', 3, NULL);
 INSERT INTO `book` VALUES (10, '漫画大王', '29', '王五', '电子工业出版社', '1692191048813', 42, NULL);
 INSERT INTO `book` VALUES (11, 'python进阶3', '59', '李四', '人民邮电出版社', '1692190443726', 1, NULL);
@@ -206,7 +206,7 @@ CREATE TABLE `log`  (
   `username` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作人',
   `ip` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作人IP',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 308 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '操作日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 323 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '操作日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of log
@@ -476,6 +476,21 @@ INSERT INTO `log` VALUES (304, '修改图书信息', '2025-07-18 21:58:03', 'adm
 INSERT INTO `log` VALUES (305, '登录该系统', '2025-08-19 16:58:27', 'admin', '0:0:0:0:0:0:0:1');
 INSERT INTO `log` VALUES (306, '登录该系统', '2025-08-19 19:00:04', 'admin', '0:0:0:0:0:0:0:1');
 INSERT INTO `log` VALUES (307, '登录该系统', '2025-08-19 19:00:59', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (308, '登录该系统', '2025-11-13 17:03:26', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (309, '修改图书信息', '2025-11-14 09:24:48', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (310, '修改图书信息', '2025-11-14 11:33:07', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (311, '修改图书信息', '2025-11-14 11:33:16', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (312, '修改图书信息', '2025-11-14 11:33:26', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (313, '修改图书信息', '2025-11-14 11:34:04', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (314, '登录该系统', '2025-11-14 16:35:05', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (315, '登录该系统', '2025-11-14 16:51:21', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (316, '登录该系统', '2025-11-14 16:51:29', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (317, '登录该系统', '2025-11-14 16:54:03', '赵老师', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (318, '登录该系统', '2025-11-14 17:08:43', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (319, '登录该系统', '2025-11-14 17:25:13', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (320, '登录该系统', '2025-11-14 17:25:23', 'admin', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (321, '登录该系统', '2025-11-14 17:25:42', '张老师', '0:0:0:0:0:0:0:1');
+INSERT INTO `log` VALUES (322, '登录该系统', '2025-11-14 17:26:05', 'admin', '0:0:0:0:0:0:0:1');
 
 -- ----------------------------
 -- Table structure for notice
@@ -549,7 +564,7 @@ CREATE TABLE `type`  (
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '分类名称',
   `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '分类介绍',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 44 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '图书分类表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 49 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '图书分类表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of type
@@ -560,5 +575,6 @@ INSERT INTO `type` VALUES (4, '生活类图书', '生活还是要过得精致一
 INSERT INTO `type` VALUES (41, '悬疑类图书', '吓不死你！！！！');
 INSERT INTO `type` VALUES (42, '漫画类图书', '这是漫画类图书');
 INSERT INTO `type` VALUES (43, '222', '222');
+INSERT INTO `type` VALUES (48, '旅游类图书', '书中介绍了很多景点');
 
 SET FOREIGN_KEY_CHECKS = 1;

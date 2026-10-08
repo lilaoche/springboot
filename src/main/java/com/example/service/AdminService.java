@@ -29,7 +29,9 @@ public class AdminService {
     //如果注解中没有指定名称，先按类属性的变量名查找，如果还是未找到，则按类型进行查找
     @Resource
     private AdminDao adminDao;
-
+    public int count() {
+        return adminDao.count();
+    }
     public List<Admin> findAll() {
         //查询数据库里所有的数据，返回到前端
         return adminDao.selectAll();

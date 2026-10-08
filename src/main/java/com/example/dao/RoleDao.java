@@ -20,6 +20,9 @@ public interface RoleDao extends BaseMapper<Role> {
 
     // 删除角色
     int deleteRole(Integer id);
+    // 批量删除
+    int deleteBatch(@Param("ids") List<Integer> ids);
     // 新增 findBySearch 方法
     List<Role> findBySearch(@Param("params") Params params);
+    List<Role> findByIds(@Param("ids") List<Integer> ids);
 }

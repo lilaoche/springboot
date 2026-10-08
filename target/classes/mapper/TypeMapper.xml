@@ -17,5 +17,13 @@
             #{id}
         </foreach>
     </select>
+    <!-- 新增SQL：查询已存在的分类名称 -->
+    <select id="findExistingNames" parameterType="java.util.List" resultType="java.lang.String">
+        select name from type
+        where name in
+        <foreach collection="names" item="name" open="(" separator="," close=")">
+            #{name}
+        </foreach>
+    </select>
 
 </mapper>

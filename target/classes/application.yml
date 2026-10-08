@@ -3,6 +3,10 @@ server:
 
 # 数据库配置
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB      # 单个文件最大大小（根据需求调整，如10MB）
+      max-request-size: 100MB  # 单次请求所有文件的总大小（根据需求调整）
   datasource:
     # 驱动名
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -10,8 +14,24 @@ spring:
     password: 123456 #你本地的数据库密码
     #springboot是库名
     url: jdbc:mysql://localhost:3306/springboot?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+    hikari:
+      maximum-pool-size: 3000  # 最大连接数，根据服务器性能调整
+      minimum-idle: 50        # 最小空闲连接
+      connection-timeout: 30000  # 连接超时时间（毫秒）
+      idle-timeout: 600000
   main:
     allow-circular-references: true
+    # 新增 Redis 配置
+  redis:
+    host: localhost  # Redis 服务器地址（本地默认 localhost，远程填服务器IP）
+    port: 6379       # 端口（默认 6379，若修改过需对应）
+    password: ""     # 若 Redis 配置了密码，填写实际密码（无密码则留空）
+    timeout: 3000ms  # 连接超时时间（毫秒）
+    lettuce:
+      pool:
+        max-active: 20  # 最大连接数（根据并发需求调整）
+        max-idle: 10    # 最大空闲连接
+        min-idle: 5
 
 # 配置mybatis实体和xml映射
 mybatis:

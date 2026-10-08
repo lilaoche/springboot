@@ -1,6 +1,7 @@
 package com.example.entity;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
 
 @Table(name = "role")
 public class Role {
@@ -13,6 +14,7 @@ public class Role {
     private String name;
 
     @Column(name = "description")
+    @NotBlank(message = "description 不能为空，请填写描述信息")
     private String description;
 
     public Integer getId() {

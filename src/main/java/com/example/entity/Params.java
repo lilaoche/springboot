@@ -1,7 +1,10 @@
 package com.example.entity;
 
-public class Params {
+import java.util.List;
 
+public class Params {
+    // 新增ids字段
+    private List<Integer> ids;
     private String name;
     private String role;
     private Integer roleId;
@@ -127,5 +130,13 @@ public class Params {
 
     public void setRoleId(Integer roleId) {
         this.roleId = roleId;
+    }
+    // 新增ids的getter和setter
+    public List<Integer> getIds() {
+        return ids;
+    }
+
+    public void setIds(List<Integer> ids) {
+        this.ids = ids;
     }
 }

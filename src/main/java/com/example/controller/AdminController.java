@@ -52,7 +52,11 @@ public class AdminController {
         CaptureConfig.CAPTURE_MAP.remove(key);
         return Result.success(loginUser);
     }
-
+    @GetMapping("/count")
+    public Result getUserCount() {
+        int count = adminService.count();
+        return Result.success(count);
+    }
     @PostMapping("/register")
     public Result register(@RequestBody AdminSaveOrUpdateDTO adminSaveOrUpdateDTO) {
         adminService.add(adminSaveOrUpdateDTO);
@@ -65,6 +69,8 @@ public class AdminController {
             throw new RuntimeException("用户数据不能为空");
         }
         Admin admin = adminSaveOrUpdateDTO.getAdmin();
+        // 关键：将 DTO 中的图片路径设置到 Admin 实体
+        admin.setAvatar(adminSaveOrUpdateDTO.getAvatar());
         if(admin.getRoleId()!=null){
             Role role = roleService.findRoleById(admin.getRoleId());
             admin.setRoleName(role.getName());

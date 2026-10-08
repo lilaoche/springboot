@@ -32,4 +32,18 @@
     <delete id="deleteRole" parameterType="java.lang.Integer">
         DELETE FROM role WHERE id = #{id}
     </delete>
+    <!-- 批量删除 -->
+    <delete id="deleteBatch" parameterType="java.util.List">
+        DELETE FROM role
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="findByIds" resultType="com.example.entity.Role">
+        select * from role where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
 </mapper>

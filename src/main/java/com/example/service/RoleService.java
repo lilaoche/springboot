@@ -41,7 +41,14 @@ public class RoleService {
         return roleDao.deleteRole(id);
     }
 
+    public int deleteBatch(List<Integer> ids) {
+        return roleDao.deleteBatch(ids);
+    }
     public Role findRoleById(Integer roleId) {
         return roleDao.selectByPrimaryKey(roleId);
+    }
+    // 新增根据ID列表查询角色的方法
+    public List<Role> findByIds(List<Integer> ids) {
+        return roleDao.findByIds(ids);
     }
 }

@@ -8,7 +8,8 @@ public class AdminSaveOrUpdateDTO {
     private String operationname;
 
     private Admin admin;
-
+    // 添加avatar字段
+    private String avatar;
     public String getOperationname() {
         return operationname;
     }
@@ -23,5 +24,15 @@ public class AdminSaveOrUpdateDTO {
 
     public void setAdmin(Admin admin) {
         this.admin = admin;
+    }
+
+    // 添加avatar的getter方法
+    public String getAvatar() {
+        return avatar;
+    }
+
+    // 添加avatar的setter方法
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 }

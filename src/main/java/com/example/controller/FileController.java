@@ -47,6 +47,7 @@ public class FileController {
             } catch (Exception e) {
                 System.err.println(fileName + "--文件上传失败");
             }
+            // 只返回时间戳 flag，文件以 flag-文件名 形式存储，前端再拼接 /files/{flag} 访问
             return Result.success(flag);
         }
     }
@@ -65,8 +66,12 @@ public class FileController {
         String avatar = fileNames.stream().filter(name -> name.contains(flag)).findAny().orElse("");
         try {
             if (StrUtil.isNotEmpty(avatar)) {
-                response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(avatar, "UTF-8"));
-                response.setContentType("application/octet-stream");
+                // 根据文件扩展名设置正确的 Content-Type
+                String contentType = getContentType(avatar);
+                // 设置正确的 Content-Type
+                response.setContentType(contentType);
+                response.addHeader("Content-Disposition", "inline;filename=" + URLEncoder.encode(avatar, "UTF-8"));
+                // 读取文件字节
                 byte[] bytes = FileUtil.readBytes(filePath + avatar);
                 os = response.getOutputStream();
                 os.write(bytes);
@@ -77,7 +82,18 @@ public class FileController {
             System.out.println("文件下载失败");
         }
     }
-
+    private String getContentType(String filename) {
+        if (filename.endsWith(".jpg") || filename.endsWith(".jpeg")) {
+            return "image/jpeg";
+        } else if (filename.endsWith(".png")) {
+            return "image/png";
+        } else if (filename.endsWith(".gif")) {
+            return "image/gif";
+        } else if (filename.endsWith(".webp")) {
+            return "image/webp";
+        }
+        return "application/octet-stream"; // 默认类型
+    }
     /**
      * wang-editor编辑器文件上传接口
      */
@@ -100,5 +116,4 @@ public class FileController {
                 Dict.create().set("url", "http://localhost:8080/api/files/" + flag)));
         return resMap;
     }
-
 }

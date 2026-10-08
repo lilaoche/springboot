@@ -1,0 +1,5 @@
+com\example\SpringbootApplicationTests.class
+com\example\RestTemplateExample.class
+com\example\service\RoleServiceUpdateTest.class
+com\example\HttpURLConnectionExample.class
+com\example\HttpClientExample.class

@@ -15,4 +15,6 @@ public interface TypeDao extends Mapper<Type> {
     List<Type> findBySearch(@Param("params") Params params);
 
     List<Type> selectById(@Param("ids") List<String> ids);
+    // 新增方法：根据名称列表查询已存在的名称
+    List<String> findExistingNames(@Param("names") List<String> names);
 }

@@ -45,4 +45,15 @@ public class TypeService {
     public List<Type> findById(List ids) {
         return typeDao.selectById(ids);
     }
+
+    // 新增方法：查询数据库中已存在的分类名称
+    public List<String> findExistingNames(List<String> names) {
+        return typeDao.findExistingNames(names);
+    }
+    // 新增方法：批量添加分类
+    public void batchAdd(List<Type> typeList) {
+        for (Type type : typeList) {
+            typeDao.insertSelective(type);
+        }
+    }
 }
